@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Efe's feeds</title>
+    <dateCreated>Sat, 12 Dec 2026 12:00:00 +0300</dateCreated>
+  </head>
+  <body>
+    <outline text="Turkey" title="Turkey">
+      <outline type="rss" text="bianet" title="bianet" xmlUrl="https://bianet.org/biamag.rss" htmlUrl="https://bianet.org"/>
+      <outline type="rss" text="Medyascope" title="Medyascope" xmlUrl="https://medyascope.tv/feed/" htmlUrl="https://medyascope.tv"/>
+      <outline type="rss" text="Diken" title="Diken" xmlUrl="https://www.diken.com.tr/feed/" htmlUrl="https://www.diken.com.tr"/>
+      <outline type="rss" text="Cumhuriyet" title="Cumhuriyet" xmlUrl="https://www.cumhuriyet.com.tr/rss/son_dakika.xml" htmlUrl="https://www.cumhuriyet.com.tr"/>
+      <outline type="rss" text="BBC Türkçe" title="BBC Türkçe" xmlUrl="https://feeds.bbci.co.uk/turkce/rss.xml" htmlUrl="https://www.bbc.com/turkce"/>
+      <outline type="rss" text="Turkish Minute" title="Turkish Minute" xmlUrl="https://www.turkishminute.com/feed/" htmlUrl="https://www.turkishminute.com"/>
+    </outline>
+    <outline text="World" title="World">
+      <outline type="rss" text="Al Jazeera" title="Al Jazeera" xmlUrl="https://www.aljazeera.com/xml/rss/all.xml" htmlUrl="https://www.aljazeera.com"/>
+      <outline type="rss" text="The Guardian World" title="The Guardian World" xmlUrl="https://www.theguardian.com/world/rss" htmlUrl="https://www.theguardian.com/world"/>
+      <outline type="rss" text="BBC World" title="BBC World" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" htmlUrl="https://www.bbc.com/news/world"/>
+      <outline type="rss" text="Rest of World" title="Rest of World" xmlUrl="https://restofworld.org/feed/latest" htmlUrl="https://restofworld.org"/>
+    </outline>
+    <outline text="West Asia" title="West Asia">
+      <outline type="rss" text="Middle East Eye" title="Middle East Eye" xmlUrl="https://www.middleeasteye.net/rss" htmlUrl="https://www.middleeasteye.net"/>
+      <outline type="rss" text="The New Arab" title="The New Arab" xmlUrl="https://www.newarab.com/rss" htmlUrl="https://www.newarab.com"/>
+      <outline type="rss" text="Mada Masr" title="Mada Masr" xmlUrl="https://www.madamasr.com/en/feed/" htmlUrl="https://www.madamasr.com/en"/>
+      <outline type="rss" text="+972 Magazine" title="+972 Magazine" xmlUrl="https://www.972mag.com/feed/" htmlUrl="https://www.972mag.com"/>
+    </outline>
+    <outline text="East Asia" title="East Asia">
+      <outline type="rss" text="Taipei Times" title="Taipei Times" xmlUrl="https://www.taipeitimes.com/xml/index.rss" htmlUrl="https://www.taipeitimes.com"/>
+      <outline type="rss" text="The Diplomat" title="The Diplomat" xmlUrl="https://thediplomat.com/feed/" htmlUrl="https://thediplomat.com"/>
+      <outline type="rss" text="The Japan Times" title="The Japan Times" xmlUrl="https://www.japantimes.co.jp/feed/" htmlUrl="https://www.japantimes.co.jp"/>
+    </outline>
+    <outline text="China Watch" title="China Watch">
+      <outline type="rss" text="Sinica (Kaiser Kuo)" title="Sinica (Kaiser Kuo)" xmlUrl="https://www.sinicapodcast.com/feed" htmlUrl="https://www.sinicapodcast.com"/>
+      <outline type="rss" text="ChinaTalk" title="ChinaTalk" xmlUrl="https://www.chinatalk.media/feed" htmlUrl="https://www.chinatalk.media"/>
+      <outline type="rss" text="Sinocism" title="Sinocism" xmlUrl="https://sinocism.com/feed" htmlUrl="https://sinocism.com"/>
+      <outline type="rss" text="China Digital Times" title="China Digital Times" xmlUrl="https://chinadigitaltimes.net/feed/" htmlUrl="https://chinadigitaltimes.net"/>
+      <outline type="rss" text="China Media Project" title="China Media Project" xmlUrl="https://chinamediaproject.org/feed/" htmlUrl="https://chinamediaproject.org"/>
+      <outline type="rss" text="Pekingnology" title="Pekingnology" xmlUrl="https://www.pekingnology.com/feed" htmlUrl="https://www.pekingnology.com"/>
+    </outline>
+    <outline text="Literature" title="Literature">
+      <outline type="rss" text="Words Without Borders" title="Words Without Borders" xmlUrl="https://wordswithoutborders.org/feed/" htmlUrl="https://wordswithoutborders.org"/>
+      <outline type="rss" text="Granta" title="Granta" xmlUrl="https://granta.com/feed/" htmlUrl="https://granta.com"/>
+      <outline type="rss" text="n+1" title="n+1" xmlUrl="https://www.nplusonemag.com/feed/" htmlUrl="https://www.nplusonemag.com"/>
+      <outline type="rss" text="Electric Literature" title="Electric Literature" xmlUrl="https://electricliterature.com/feed/" htmlUrl="https://electricliterature.com"/>
+      <outline type="rss" text="Literary Hub" title="Literary Hub" xmlUrl="https://lithub.com/feed/" htmlUrl="https://lithub.com"/>
+      <outline type="rss" text="The Paris Review Daily" title="The Paris Review Daily" xmlUrl="https://www.theparisreview.org/blog/feed/" htmlUrl="https://www.theparisreview.org/blog"/>
+    </outline>
+    <outline text="Reviews and Essays" title="Reviews and Essays">
+      <outline type="rss" text="London Review of Books" title="London Review of Books" xmlUrl="https://www.lrb.co.uk/feeds/rss" htmlUrl="https://www.lrb.co.uk"/>
+      <outline type="rss" text="The New York Review of Books" title="The New York Review of Books" xmlUrl="https://feeds.feedburner.com/nybooks" htmlUrl="https://www.nybooks.com"/>
+      <outline type="rss" text="Los Angeles Review of Books (via Bluesky)" title="Los Angeles Review of Books (via Bluesky)" xmlUrl="https://bsky.app/profile/lareviewofbooks.bsky.social/rss" htmlUrl="https://lareviewofbooks.org"/>
+      <outline type="rss" text="The Baffler" title="The Baffler" xmlUrl="https://thebaffler.com/feed" htmlUrl="https://thebaffler.com"/>
+      <outline type="rss" text="The Point" title="The Point" xmlUrl="https://thepointmag.com/feed/" htmlUrl="https://thepointmag.com"/>
+    </outline>
+    <outline text="Art" title="Art">
+      <outline type="rss" text="The Art Newspaper" title="The Art Newspaper" xmlUrl="https://www.theartnewspaper.com/rss.xml" htmlUrl="https://www.theartnewspaper.com"/>
+      <outline type="rss" text="Hyperallergic" title="Hyperallergic" xmlUrl="https://hyperallergic.com/feed/" htmlUrl="https://hyperallergic.com"/>
+    </outline>
+    <outline text="Gaming" title="Gaming">
+      <outline type="rss" text="Aftermath" title="Aftermath" xmlUrl="https://aftermath.site/rss/" htmlUrl="https://aftermath.site"/>
+      <outline type="rss" text="Rock Paper Shotgun" title="Rock Paper Shotgun" xmlUrl="https://www.rockpapershotgun.com/feed" htmlUrl="https://www.rockpapershotgun.com"/>
+      <outline type="rss" text="Rascal News" title="Rascal News" xmlUrl="https://www.rascal.news/rss/" htmlUrl="https://www.rascal.news"/>
+      <outline type="rss" text="Unwinnable" title="Unwinnable" xmlUrl="https://unwinnable.com/feed/" htmlUrl="https://unwinnable.com"/>
+      <outline type="rss" text="Game Developer" title="Game Developer" xmlUrl="https://www.gamedeveloper.com/rss.xml" htmlUrl="https://www.gamedeveloper.com"/>
+    </outline>
+    <outline text="AI and Tech" title="AI and Tech">
+      <outline type="rss" text="404 Media" title="404 Media" xmlUrl="https://www.404media.co/rss/" htmlUrl="https://www.404media.co"/>
+      <outline type="rss" text="Simon Willison" title="Simon Willison" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net"/>
+      <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="https://feeds.arstechnica.com/arstechnica/index" htmlUrl="https://arstechnica.com"/>
+      <outline type="rss" text="MIT Technology Review" title="MIT Technology Review" xmlUrl="https://www.technologyreview.com/feed/" htmlUrl="https://www.technologyreview.com"/>
+      <outline type="rss" text="The Verge" title="The Verge" xmlUrl="https://www.theverge.com/rss/index.xml" htmlUrl="https://www.theverge.com"/>
+    </outline>
+  </body>
+</opml>

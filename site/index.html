@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efe's feeds</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b26);--ink:light-dark(#10202c,#e8eef2);--mute:light-dark(#5b6b77,#93a3ae);--line:light-dark(#e3e8ec,#1f3242);--sea:#0d4f74;--sky:light-dark(#e8f3f9,#123047);--acc:#e2513a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--sea);color:#fff;padding:28px 16px 20px}
+.w{max-width:1000px;margin:0 auto}
+h1{font:600 clamp(34px,6vw,52px)/1.05 Newsreader,Georgia,serif;margin:0 0 6px}
+.sub{opacity:.85;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+button,.btn{font:500 15px Inter,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:#fff;color:var(--sea)}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;background:transparent;color:#fff;border:1px solid #ffffff80}
+.btn input{display:none}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav button{flex:none;background:var(--sky);color:var(--ink);font-size:14px;padding:8px 14px;min-height:40px}
+nav button[aria-pressed=true]{background:var(--sea);color:#fff}
+main .w{padding:8px 16px 60px}
+h2{font:600 28px/1.1 Newsreader,Georgia,serif;margin:36px 0 4px;color:var(--sea)}
+@media(prefers-color-scheme:dark){h2{color:#8fc8e8}}
+:root[data-theme=dark] h2{color:#8fc8e8}
+:root[data-theme=light] h2{color:var(--sea)}
+ol{list-style:none;margin:0;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+li a.t{font:600 19px/1.3 Newsreader,Georgia,serif;text-decoration:none;display:block}
+li a.t:hover{text-decoration:underline}
+.m{font-size:13px;color:var(--mute);margin-top:3px}
+.m b{color:var(--acc);font-weight:600}
+.d{font-size:15px;color:var(--mute);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{font-size:13px;color:var(--mute);margin-top:4px}
+.err{margin-top:40px;font-size:14px;color:var(--mute)}
+.bar{height:3px;background:var(--acc);width:0;transition:width .3s}
+.more{background:var(--sky);color:var(--ink);margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Efe's feeds</h1>
+<div class="sub"><span id="status">Loading…</span>
+<button id="refresh">Refresh</button>
+</div>
+</div></header>
+<div class="bar" id="bar"></div>
+<nav><div class="w" id="tabs"></div></nav>
+<main><div class="w" id="list"></div></main>
+<script>
+{
+const PAGE=40;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cats=[],items=[],failed=[],cur=store.get('ef-tab')||'All',shown=PAGE,when=0;
+function ago(t){
+ if(!t)return '';
+ const s=(Date.now()-t)/1000;
+ if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';
+ if(s<86400)return Math.round(s/3600)+' h ago';
+ if(s<86400*7)return Math.round(s/86400)+' d ago';
+ return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+}
+function row(i){return `<li><a class="t" href="${esc(safe(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="m"><b>${esc(i.src)}</b> · ${esc(ago(i.t))}${cur==='All'?' · '+esc(i.cat):''}</div>${i.desc&&i.desc!==i.title?`<p class="d">${esc(i.desc)}</p>`:''}</li>`}
+function render(){
+ $('tabs').innerHTML=['All',...cats.map(c=>c.name)].map(n=>`<button aria-pressed="${n===cur}" data-t="${esc(n)}">${esc(n)}</button>`).join('');
+ const sorted=[...items].sort((a,b)=>b.t-a.t);
+ let h='';
+ if(cur==='All'){
+  const list=sorted.slice(0,shown);
+  h=`<h2>Latest from everything</h2><ol>${list.map(row).join('')}</ol>`+(sorted.length>shown?'<button class="more" id="more">Show more</button>':'');
+ }else{
+  const c=cats.find(c=>c.name===cur);
+  if(c)for(const f of c.feeds){
+   const fi=sorted.filter(i=>i.src===f.name&&i.cat===c.name);
+   h+=`<h2>${esc(f.name)}</h2><div class="st"><a href="${esc(safe(f.site))}" target="_blank" rel="noopener">Visit site</a>${failed.includes(f.name)?' · couldn’t load just now':''}</div><ol>${fi.map(row).join('')}</ol>`;
+  }
+ }
+ if(!items.length)h+='<p class="err">No headlines yet. The first fetch may still be running.</p>';
+ if(failed.length&&cur==='All')h+=`<p class="err">Couldn’t reach: ${failed.map(esc).join(', ')}. They’ll be tried again in half an hour.</p>`;
+ $('list').innerHTML=h;
+}
+async function refresh(){
+ $('refresh').disabled=true;$('status').textContent='Loading…';
+ try{
+  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  cats=d.cats||[];items=d.items||[];failed=d.failed||[];when=d.when||0;
+  if(cur!=='All'&&!cats.some(c=>c.name===cur))cur='All';
+  stamp();
+ }catch(e){$('status').textContent='Couldn’t load headlines. Try Refresh in a minute.'}
+ $('refresh').disabled=false;render();
+}
+function stamp(){$('status').textContent=when?`Feeds checked ${new Date(when).toLocaleString(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit'})}${failed.length?' · '+failed.length+' sources missing':''}`:'Not loaded yet'}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;shown=PAGE;store.set('ef-tab',cur);render();scrollTo({top:0})});
+$('list').addEventListener('click',e=>{if(e.target.id==='more'){shown+=PAGE;render()}});
+$('refresh').addEventListener('click',refresh);
+refresh();
+}
+</script>
+</body>
+</html>
