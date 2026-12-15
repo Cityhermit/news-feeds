@@ -115,7 +115,7 @@ function front(){
  if(cards.length)h+=`<section class="cards">${cards.map(i=>art(i,{p:1,c:1})).join('')}</section>`;
  h+=`<section class="rows">${rows.map(i=>row(i,{c:1})).join('')}</section>`;
  for(const c of cats){
-  const mine=r.filter(i=>i.cat===c.name);
+  const seen={}, mine=r.filter(i=>i.cat===c.name&&(seen[i.src]=(seen[i.src]||0)+1)<=(c.feeds.length>2?2:4));
   if(!mine.length)continue;
   let bi=mine.findIndex(i=>i.img);if(bi<0)bi=0;
   const big=mine.splice(bi,1)[0], rest=mine.slice(0,6), half=Math.ceil(rest.length/2);

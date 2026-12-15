@@ -55,10 +55,11 @@ def rank(items, pri, now):
     bury = [w.lower() for w in pri.get("bury", [])]
     for i in items:
         text = (i["title"] + " " + i["desc"]).lower()
+        link = i["link"].lower()
         age_h = max(0.0, (now - i["t"]) / 3.6e6) if i["t"] else 96.0
         fresh = max(0.12, 0.5 ** (age_h / 24))
         hits = sum(1 for w in boost if has_word(text, w))
-        miss = sum(1 for w in bury if has_word(text, w))
+        miss = sum(1 for w in bury if has_word(text, w)) + sum(1 for p in pri.get("bury_links", []) if p in link)
         s = secs.get(i["cat"], 0.5) * fresh * (1 + 0.35 * min(hits, 3)) * (0.3 ** min(miss, 2))
         if i["img"]:
             s *= 1.08
