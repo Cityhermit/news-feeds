@@ -1,0 +1,33 @@
+{
+  "_note": "How the front page is ranked. Higher section numbers come first. Words in 'boost' push a story up, words in 'bury' push it down. Edit freely.",
+  "sections": {
+    "Turkey": 1.0,
+    "Literature": 0.95,
+    "Reviews and Essays": 0.9,
+    "West Asia": 0.8,
+    "World": 0.72,
+    "China Watch": 0.68,
+    "AI and Tech": 0.62,
+    "Art": 0.6,
+    "East Asia": 0.58,
+    "Gaming": 0.52
+  },
+  "boost": [
+    "translation", "translator", "translated", "çeviri", "çevirmen",
+    "publishing", "publisher", "small press", "indie press", "yayınevi", "yayıncılık",
+    "novel", "fiction", "essay", "short story", "memoir", "poetry", "roman", "öykü", "deneme", "edebiyat", "yazar", "kitap",
+    "book prize", "booker", "nobel", "grant", "residency", "open call", "submissions", "fellowship",
+    "istanbul", "i̇stanbul", "ankara", "türkiye", "turkey", "turkish", "kurdish", "kürt",
+    "censorship", "sansür", "press freedom", "journalist", "gazeteci", "basın özgürlüğü", "tutuklan",
+    "earthquake", "deprem", "ferry", "vapur",
+    "palestine", "gaza", "syria", "lebanon", "iran", "egypt",
+    "writers", "authors", "copyright", "generative ai", "labor", "union", "strike"
+  ],
+  "bury": [
+    "celebrity", "magazin", "burç", "astroloji", "horoscope",
+    "nba", "transfer", "süper lig", "premier league", "maç sonucu", "galibiyet",
+    "deal", "deals", "black friday", "discount", "indirim", "kampanya", "coupon",
+    "bitcoin", "crypto price", "altın fiyat", "dolar kuru", "hava durumu",
+    "trailer", "patch notes", "royal family", "kardashian"
+  ]
+}

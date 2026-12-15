@@ -6,61 +6,88 @@
 <title>Efe's feeds</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b26);--ink:light-dark(#10202c,#e8eef2);--mute:light-dark(#5b6b77,#93a3ae);--line:light-dark(#e3e8ec,#1f3242);--sea:#0d4f74;--sky:light-dark(#e8f3f9,#123047);--acc:#e2513a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b26);--ink:light-dark(#10202c,#e8eef2);--mute:light-dark(#5b6b77,#93a3ae);--line:light-dark(#dfe5ea,#1f3242);--sea:#0d4f74;--head:light-dark(#0d4f74,#8fc8e8);--sky:light-dark(#e8f3f9,#123047);--acc:light-dark(#d2452f,#ff7a63)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-header{background:var(--sea);color:#fff;padding:28px 16px 20px}
-.w{max-width:1000px;margin:0 auto}
-h1{font:600 clamp(34px,6vw,52px)/1.05 Newsreader,Georgia,serif;margin:0 0 6px}
-.sub{opacity:.85;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-button,.btn{font:500 15px Inter,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:#fff;color:var(--sea)}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;background:transparent;color:#fff;border:1px solid #ffffff80}
-.btn input{display:none}
+a{color:inherit;text-decoration:none}
+a:hover .t,a.t:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding-inline:16px}
+header{background:var(--sea);color:#fff;padding:22px 0 16px}
+header .w{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+h1{font:700 clamp(34px,6vw,54px)/1 Newsreader,Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+button{font:500 14px Inter,sans-serif;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;background:#fff;color:var(--sea)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-nav button{flex:none;background:var(--sky);color:var(--ink);font-size:14px;padding:8px 14px;min-height:40px}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav button{flex:none;background:var(--sky);color:var(--ink)}
 nav button[aria-pressed=true]{background:var(--sea);color:#fff}
-main .w{padding:8px 16px 60px}
-h2{font:600 28px/1.1 Newsreader,Georgia,serif;margin:36px 0 4px;color:var(--sea)}
-@media(prefers-color-scheme:dark){h2{color:#8fc8e8}}
-:root[data-theme=dark] h2{color:#8fc8e8}
-:root[data-theme=light] h2{color:var(--sea)}
-ol{list-style:none;margin:0;padding:0}
-li{padding:14px 0;border-bottom:1px solid var(--line)}
-li a.t{font:600 19px/1.3 Newsreader,Georgia,serif;text-decoration:none;display:block}
-li a.t:hover{text-decoration:underline}
-.m{font-size:13px;color:var(--mute);margin-top:3px}
+main{padding:22px 0 70px}
+.t{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.18;margin:0;display:block}
+.m{font-size:13px;color:var(--mute);margin-top:6px}
 .m b{color:var(--acc);font-weight:600}
-.d{font-size:15px;color:var(--mute);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.st{font-size:13px;color:var(--mute);margin-top:4px}
-.err{margin-top:40px;font-size:14px;color:var(--mute)}
-.bar{height:3px;background:var(--acc);width:0;transition:width .3s}
-.more{background:var(--sky);color:var(--ink);margin-top:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.d{font-size:15px;color:var(--mute);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ph{display:block;background:var(--sky);overflow:hidden;border-radius:4px;aspect-ratio:16/10;margin-bottom:12px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* top of the front page: one lead, a column of runners-up */
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-bottom:26px;border-bottom:2px solid var(--ink)}
+.lead .ph{aspect-ratio:16/9}
+.lead .t{font-size:clamp(30px,4.6vw,50px);font-weight:700;line-height:1.05}
+.lead .d{font-size:18px;color:var(--ink);-webkit-line-clamp:4}
+.side{display:grid;align-content:start}
+.side article{padding:14px 0;border-bottom:1px solid var(--line)}
+.side article:first-child{padding-top:0}.side article:last-child{border:0}
+.side .t{font-size:22px}
+.side .d{-webkit-line-clamp:2}
+/* second tier: picture cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.cards .t{font-size:23px}
+/* third tier: compact rows with a small picture */
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;padding:10px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .t{font-size:19px}
+.row .ph{width:104px;aspect-ratio:1;margin:0}
+.row .d{-webkit-line-clamp:2;font-size:14px}
+h2{font:700 15px Inter,sans-serif;margin:44px 0 0;padding:10px 0 16px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--head)}
+h2 span{font:700 28px/1.1 Newsreader,Georgia,serif}
+h2 button{background:none;color:var(--mute);padding:0;min-height:0;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.strip .big .t{font-size:26px}
+.strip .col article{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.strip .col article:last-child{border:0}
+.strip .col .t{font-size:18px}
+.list{max-width:820px}
+.src{margin-top:40px;font-size:14px;color:var(--mute)}
+.src a{text-decoration:underline;text-underline-offset:3px}
+.err{margin-top:36px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){
+ .top,.strip{grid-template-columns:minmax(0,1fr);gap:20px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .cards article:nth-child(3){grid-column:1/-1}
+ .rows{grid-template-columns:minmax(0,1fr)}
+ .lead .d{font-size:16px}
+}
+@media(max-width:460px){.cards{grid-template-columns:minmax(0,1fr)}.cards .t{font-size:21px}.row .ph{width:84px}}
 </style>
 </head>
 <body>
 <header><div class="w">
 <h1>Efe's feeds</h1>
-<div class="sub"><span id="status">Loading…</span>
-<button id="refresh">Refresh</button>
-</div>
+<div class="sub"><span id="date"></span><span id="status">Loading…</span><button id="refresh">Refresh</button></div>
 </div></header>
-<div class="bar" id="bar"></div>
 <nav><div class="w" id="tabs"></div></nav>
 <main><div class="w" id="list"></div></main>
 <script>
 {
-const PAGE=40;
+const FRONT='Front page', LATEST='Latest', PAGE=40;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//i.test(u||'')?u:'#';
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cats=[],items=[],failed=[],cur=store.get('ef-tab')||'All',shown=PAGE,when=0;
+let cats=[],items=[],failed=[],cur=store.get('ef-tab')||FRONT,shown=PAGE,when=0;
+
 function ago(t){
  if(!t)return '';
  const s=(Date.now()-t)/1000;
@@ -69,41 +96,73 @@ function ago(t){
  if(s<86400*7)return Math.round(s/86400)+' d ago';
  return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
 }
-function row(i){return `<li><a class="t" href="${esc(safe(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="m"><b>${esc(i.src)}</b> · ${esc(ago(i.t))}${cur==='All'?' · '+esc(i.cat):''}</div>${i.desc&&i.desc!==i.title?`<p class="d">${esc(i.desc)}</p>`:''}</li>`}
+const pic=i=>i.img?`<span class="ph"><img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:'';
+const meta=(i,cat)=>`<div class="m"><b>${esc(i.src)}</b>${i.t?' · '+esc(ago(i.t)):''}${cat?' · '+esc(i.cat):''}</div>`;
+const desc=i=>i.desc&&i.desc!==i.title?`<p class="d">${esc(i.desc)}</p>`:'';
+// o: p picture, d description, c show section
+function art(i,o={}){return `<article><a href="${esc(safe(i.link))}" target="_blank" rel="noopener">${o.p?pic(i):''}<span class="t">${esc(i.title)}</span></a>${meta(i,o.c)}${o.d?desc(i):''}</article>`}
+function row(i,o={}){return `<article class="row"><div><a class="t" href="${esc(safe(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a>${meta(i,o.c)}${o.d?desc(i):''}</div>${i.img?`<a href="${esc(safe(i.link))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic(i)}</a>`:''}</article>`}
+
+function front(){
+ const r=[...items].sort((a,b)=>a.r-b.r);
+ if(!r.length)return '';
+ const take=(n,need)=>{const out=[];for(let k=0;k<r.length&&out.length<n;k++)if(!need||r[k].img){out.push(r[k]);r.splice(k--,1)}return out};
+ // the lead wants a picture: first of the top six that has one
+ let li=r.slice(0,6).findIndex(i=>i.img);if(li<0)li=0;
+ const lead=r.splice(li,1)[0];
+ const side=take(3), cards=take(3,true), rows=take(8);
+ let h=`<section class="top"><div class="lead">${art(lead,{p:1,d:1,c:1})}</div><div class="side">${side.map(i=>art(i,{d:1,c:1})).join('')}</div></section>`;
+ if(cards.length)h+=`<section class="cards">${cards.map(i=>art(i,{p:1,c:1})).join('')}</section>`;
+ h+=`<section class="rows">${rows.map(i=>row(i,{c:1})).join('')}</section>`;
+ for(const c of cats){
+  const mine=r.filter(i=>i.cat===c.name);
+  if(!mine.length)continue;
+  let bi=mine.findIndex(i=>i.img);if(bi<0)bi=0;
+  const big=mine.splice(bi,1)[0], rest=mine.slice(0,6), half=Math.ceil(rest.length/2);
+  h+=`<h2><span>${esc(c.name)}</span><button data-t="${esc(c.name)}">All of ${esc(c.name)}</button></h2><section class="strip"><div class="big">${art(big,{p:1,d:1})}</div><div class="col">${rest.slice(0,half).map(i=>art(i)).join('')}</div><div class="col">${rest.slice(half).map(i=>art(i)).join('')}</div></section>`;
+ }
+ return h;
+}
 function render(){
- $('tabs').innerHTML=['All',...cats.map(c=>c.name)].map(n=>`<button aria-pressed="${n===cur}" data-t="${esc(n)}">${esc(n)}</button>`).join('');
- const sorted=[...items].sort((a,b)=>b.t-a.t);
+ $('tabs').innerHTML=[FRONT,LATEST,...cats.map(c=>c.name)].map(n=>`<button aria-pressed="${n===cur}" data-t="${esc(n)}">${esc(n)}</button>`).join('');
  let h='';
- if(cur==='All'){
-  const list=sorted.slice(0,shown);
-  h=`<h2>Latest from everything</h2><ol>${list.map(row).join('')}</ol>`+(sorted.length>shown?'<button class="more" id="more">Show more</button>':'');
+ if(cur===FRONT)h=front();
+ else if(cur===LATEST){
+  const s=[...items].sort((a,b)=>b.t-a.t);
+  h=`<div class="list">${s.slice(0,shown).map(i=>row(i,{c:1,d:1})).join('')}${s.length>shown?'<p><button id="more" style="background:var(--sky);color:var(--ink)">Show more</button></p>':''}</div>`;
  }else{
-  const c=cats.find(c=>c.name===cur);
-  if(c)for(const f of c.feeds){
-   const fi=sorted.filter(i=>i.src===f.name&&i.cat===c.name);
-   h+=`<h2>${esc(f.name)}</h2><div class="st"><a href="${esc(safe(f.site))}" target="_blank" rel="noopener">Visit site</a>${failed.includes(f.name)?' · couldn’t load just now':''}</div><ol>${fi.map(row).join('')}</ol>`;
-  }
+  const c=cats.find(c=>c.name===cur), s=items.filter(i=>i.cat===cur).sort((a,b)=>a.r-b.r);
+  let bi=s.findIndex(i=>i.img);if(bi<0)bi=0;
+  const big=s.splice(bi,1)[0], side=s.splice(0,3);
+  if(big)h=`<section class="top"><div class="lead">${art(big,{p:1,d:1})}</div><div class="side">${side.map(i=>art(i,{d:1})).join('')}</div></section><section class="rows">${s.map(i=>row(i)).join('')}</section>`;
+  if(c)h+=`<p class="src">Sources: ${c.feeds.map(f=>`<a href="${esc(safe(f.site))}" target="_blank" rel="noopener">${esc(f.name)}</a>${failed.includes(f.name)?' (couldn’t load)':''}`).join(', ')}</p>`;
  }
  if(!items.length)h+='<p class="err">No headlines yet. The first fetch may still be running.</p>';
- if(failed.length&&cur==='All')h+=`<p class="err">Couldn’t reach: ${failed.map(esc).join(', ')}. They’ll be tried again in half an hour.</p>`;
+ if(failed.length&&cur!==LATEST&&(cur===FRONT))h+=`<p class="err">Couldn’t reach: ${failed.map(esc).join(', ')}. They’ll be tried again in half an hour.</p>`;
  $('list').innerHTML=h;
 }
+function stamp(){
+ $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('status').textContent=when?`· feeds checked ${new Date(when).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}`:'';
+}
 async function refresh(){
- $('refresh').disabled=true;$('status').textContent='Loading…';
+ $('refresh').disabled=true;
  try{
   const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
   const d=await r.json();
-  cats=d.cats||[];items=d.items||[];failed=d.failed||[];when=d.when||0;
-  if(cur!=='All'&&!cats.some(c=>c.name===cur))cur='All';
+  cats=d.cats||[];items=(d.items||[]).map((i,k)=>({r:k,...i}));failed=d.failed||[];when=d.when||0;
+  if(cur!==FRONT&&cur!==LATEST&&!cats.some(c=>c.name===cur))cur=FRONT;
   stamp();
- }catch(e){$('status').textContent='Couldn’t load headlines. Try Refresh in a minute.'}
+ }catch(e){$('status').textContent='· couldn’t load headlines, try Refresh in a minute'}
  $('refresh').disabled=false;render();
 }
-function stamp(){$('status').textContent=when?`Feeds checked ${new Date(when).toLocaleString(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit'})}${failed.length?' · '+failed.length+' sources missing':''}`:'Not loaded yet'}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;shown=PAGE;store.set('ef-tab',cur);render();scrollTo({top:0})});
-$('list').addEventListener('click',e=>{if(e.target.id==='more'){shown+=PAGE;render()}});
+function go(t){cur=t;shown=PAGE;store.set('ef-tab',cur);render();scrollTo({top:0})}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='more'){shown+=PAGE;render()}else if(b.dataset.t)go(b.dataset.t)});
 $('refresh').addEventListener('click',refresh);
+// a picture that fails to load just disappears
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.closest('.ph')?.remove()},true);
 refresh();
 }
 </script>
